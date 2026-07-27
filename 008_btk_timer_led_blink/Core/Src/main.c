@@ -171,7 +171,7 @@ static void MX_TIM1_Init(void)
   htim1.Instance = TIM1;
   htim1.Init.Prescaler = 8399;
   htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim1.Init.Period = 2499;
+  htim1.Init.Period = 9999;
   htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim1.Init.RepetitionCounter = 0;
   htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
@@ -342,12 +342,21 @@ static void MX_GPIO_Init(void)
 uint16_t seri[4] = {LD3_Pin, LD4_Pin, LD6_Pin, LD5_Pin};
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 	static uint8_t sira= 0;
+	static int8_t yon= 1;
 
 	HAL_GPIO_WritePin(GPIOD, LD3_Pin | LD4_Pin | LD6_Pin | LD5_Pin, GPIO_PIN_RESET);
 
 	HAL_GPIO_WritePin(GPIOD, seri[sira], GPIO_PIN_SET);
 
-	sira = (sira+1)%4;
+	sira=sira+yon;
+	if(sira==3){
+		yon=-yon;
+	}
+	if(sira==0){
+		yon=-yon;
+	}
+
+
 }
 /* USER CODE END 4 */
 
