@@ -7,6 +7,8 @@ edu003-adc-dma/
 edu004-timer/
 edu005-knight/
 edu006-button/
+edu007-uart/
+edu008-lm35-uart/
 flight_fw/
 Debug/
 Release/
